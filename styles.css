@@ -187,3 +187,22 @@ legend { padding: 0; margin-bottom: 10px; }
 .values h3 { color: var(--rust); }
 .quote p { color: var(--rust); }
 .paybox .label, .dark .label, .site-footer .label { color: #d9bb7f; }
+
+/* ===== צבע משמעותי: ציור הכותל ופסי צבע ===== */
+.quote { max-width:none; min-height: 420px; padding-left:max(24px,calc(50% - 450px)); padding-right:max(24px,calc(50% - 450px)); background: linear-gradient(rgba(245,240,230,.35), rgba(245,240,230,.35)), url(assets/kotel-watercolor.jpg) center 60% / cover no-repeat; }
+.quote p { color: var(--navy); font-size: 34px; text-shadow: 0 0 18px #f7f4eb, 0 0 6px #f7f4eb; } .quote .src { color: var(--rust); }
+.quote > div { background: rgba(247,244,235,.8); padding: 24px; }
+.band { background: #efe3cc; border-color: #e2cfa9; }
+.cats a:nth-child(1) { background: var(--rust); border-color: var(--rust); }
+.cats a:nth-child(2) { background: #b08a4a; border-color: #b08a4a; color: #1f2a44; }
+.cats a:nth-child(3) { background: #3a4a72; border-color: #3a4a72; }
+.cats a:nth-child(4) { background: #f5ecd9; border-color: #f5ecd9; color: var(--navy); }
+main > section.section.band.center { background: var(--rust); color: #fbf3e6; }
+main > section.section.band.center img.h-img { filter: brightness(0) invert(.95) sepia(.2); }
+main > section.section.band.center p { color: #fbf3e6; }
+main > section.section.band.center .btn.ghost { color: #fbf3e6; border-color: #fbf3e6; }
+@media (max-width: 640px) {
+  .quote { min-height: 0; padding-top: 56px; padding-bottom: 56px; }
+  .quote p { font-size: 23px; }
+  .quote > div { padding: 16px 12px; }
+}
