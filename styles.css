@@ -4,7 +4,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Noto Serif Hebrew', serif; font-size: 18px; line-height: 1.75; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Rubik', sans-serif; font-size: 18px; line-height: 1.75; }
 a { color: var(--navy); }
 a:hover { color: var(--rust); }
 img { max-width: 100%; height: auto; }
