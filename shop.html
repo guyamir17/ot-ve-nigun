@@ -11,7 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="products.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
@@ -19,31 +21,22 @@
 <header class="site-header"><div class="wrap">
 <a class="logo" href="index.html" aria-label="אות וניגון – דף הבית"><img src="assets/logo.svg" alt="אות וניגון" width="140" height="60"></a>
 <img class="tag" src="assets/tag.svg" alt="זמירוני שבת בעיצוב אישי" width="150" height="13">
-<nav class="nav" aria-label="תפריט ראשי"><a href="index.html">דף הבית</a><a href="shop.html" aria-current="page">החנות</a><a href="product.html">לקול שירייך</a><a href="about.html">הסיפור שלנו</a><a href="faq.html">שאלות נפוצות</a><a href="contact.html">צרו קשר</a></nav>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="תפריט"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26" stroke="#1f2a44" stroke-width="1.6"/></svg></button>
+<nav class="nav" id="nav" aria-label="תפריט ראשי"><a href="index.html">דף הבית</a><a href="shop.html" aria-current="page">החנות</a><a href="set.html">סט שבת</a><a href="about.html">הסיפור שלנו</a><a href="faq.html">שאלות נפוצות</a><a href="contact.html">צרו קשר</a></nav>
 </div></header>
 <main>
 
 <section class="wrap center" style="padding-top:64px"><img class="h-img" src="assets/shop.svg" alt="החנות" width="131" height="75"><svg class="orn" width="150" height="12" viewBox="0 0 140 12" aria-hidden="true"><path d="M0 6h58M82 6h58" stroke="#b08a4a" stroke-width="1"/><path d="M70 1l5 5-5 5-5-5z" fill="#b08a4a"/><circle cx="58" cy="6" r="1.6" fill="#b08a4a"/><circle cx="82" cy="6" r="1.6" fill="#b08a4a"/></svg><p class="lead">כל זמירון וכל סט נבנים מאפס סביב השמחה שלכם. בחרו נקודת התחלה, ואנחנו נתאים את השאר.</p></section>
 <section class="wrap" style="padding:24px 24px 100px">
-<div class="pills" data-pills="filter" role="group" aria-label="סינון לפי סוג">
-<button type="button" class="pill" data-value="הכל" aria-pressed="true">הכל</button><button type="button" class="pill" data-value="שבת חתן" aria-pressed="false">שבת חתן</button><button type="button" class="pill" data-value="בר מצווה" aria-pressed="false">בר מצווה</button><button type="button" class="pill" data-value="ימי הולדת" aria-pressed="false">ימי הולדת</button><button type="button" class="pill" data-value="סטים" aria-pressed="false">סטים</button><button type="button" class="pill" data-value="לבית" aria-pressed="false">לבית</button><button type="button" class="pill" data-value="מתנות" aria-pressed="false">מתנות</button>
-</div>
-<div class="grid">
-<a class="card" href="product.html" data-cat="שבת חתן"><img src="assets/lekol-single.jpg" alt="לקול שירייך" loading="lazy"><div class="label">שבת חתן</div><h3>לקול שירייך</h3><div class="muted" style="font-size:15px">זמירון לשבת חתן</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="product.html#set" data-cat="סטים"><img src="assets/set.jpg" alt="סט שבת לקול שירייך" loading="lazy"><div class="label">סטים</div><h3>סט שבת לקול שירייך</h3><div class="muted" style="font-size:15px">זמירון ותשעה פריטים תואמים</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="contact.html" data-cat="בר מצווה"><div class="ph">צילום · זמירון לבר מצווה</div><div class="label">בר מצווה</div><h3>זמירון לשבת בר מצווה</h3><div class="muted" style="font-size:15px">עם הפרשה ודבר תורה</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="al-hanisim.html" data-cat="ימי הולדת"><img src="assets/hanisim-single.jpg" alt="על הניסים" loading="lazy"><div class="label">ימי הולדת</div><h3>על הניסים</h3><div class="muted" style="font-size:15px">זמירון מחווה ליום הולדת, עם עמודי תמונות</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="contact.html" data-cat="שבת חתן"><div class="ph">צילום · ברכון</div><div class="label">שבת חתן</div><h3>ברכון לשבת חתן</h3><div class="muted" style="font-size:15px">ברכת המזון ושבע ברכות</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="contact.html" data-cat="סטים"><div class="ph">צילום · סט לבר מצווה</div><div class="label">סטים</div><h3>סט שבת לבר מצווה</h3><div class="muted" style="font-size:15px">זמירון, לוח זמנים ושלט כניסה</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="contact.html" data-cat="לבית"><div class="ph">צילום · זמירון משפחתי</div><div class="label">לבית</div><h3>זמירון משפחתי לשבת</h3><div class="muted" style="font-size:15px">לשולחן השבת של הבית</div><div class="price">החל מ־[מחיר] ₪</div></a>
-<a class="card" href="contact.html" data-cat="מתנות"><div class="ph">צילום · שובר מתנה</div><div class="label">מתנות</div><h3>שובר מתנה</h3><div class="muted" style="font-size:15px">למימוש בכל זמירון או סט</div><div class="price">[סכומים]</div></a>
-</div>
+<div class="pills" data-pills="filter" role="group" aria-label="סינון לפי סוג"></div>
+<div class="grid" data-products="all"></div>
+<p class="note center" style="margin-top:56px">מחפשים משהו לשמחה אחרת? <a href="contact.html">ספרו לנו</a>, ונעצב עבורכם.</p>
 </section>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
 <div class="first"><img src="assets/logo_cream.svg" alt="אות וניגון" width="126" height="54"><p class="muted" style="color:#cfc4ad;font-size:16px;max-width:320px">זמירונים וסטים לשבת בעיצוב אישי, בנוסח מדויק ובעיצוב שנשאר על השולחן שנים.</p></div>
-<div><h4>החנות</h4><a href="shop.html">כל המוצרים</a><a href="product.html">לקול שירייך</a><a href="al-hanisim.html">על הניסים</a><a href="product.html#set">סט שבת שלם</a></div>
+<div><h4>החנות</h4><a href="shop.html">כל המוצרים</a><a href="product.html">לקול שירייך</a><a href="al-hanisim.html">על הניסים</a><a href="set.html">סט שבת שלם</a></div>
 <div><h4>אות וניגון</h4><a href="about.html">הסיפור שלנו</a><a href="faq.html">שאלות נפוצות</a><a href="contact.html">צרו קשר</a></div>
 <div><h4>מידע</h4><a href="faq.html#pay">תשלום בביט</a><a href="faq.html#ship">משלוחים</a><a href="faq.html">תקנון ומדיניות פרטיות</a></div>
 </div>
