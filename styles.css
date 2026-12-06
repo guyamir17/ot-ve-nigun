@@ -173,3 +173,17 @@ legend { padding: 0; margin-bottom: 10px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
   .quote p { font-size: 22px; }
 }
+
+/* ===== נגיעות צבע: חום-אדום וזהב ===== */
+.label { color: var(--rust); }
+.band { background: #f7f4eb; border-color: #e2cfa9; }
+.hero { background: #efe3cc; box-shadow: 0 0 0 100vmax #efe3cc; clip-path: inset(0 -100vmax); }
+.btn { background: var(--rust); border-color: var(--rust); }
+.btn:hover { background: #7c3a24; border-color: #7c3a24; }
+.btn.ghost { background: transparent; color: var(--rust); border-color: var(--rust); }
+.btn.ghost:hover { background: var(--rust); color: var(--cream); }
+.pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); }
+.card .price { color: var(--rust); font-weight: 500; }
+.values h3 { color: var(--rust); }
+.quote p { color: var(--rust); }
+.paybox .label, .dark .label, .site-footer .label { color: #d9bb7f; }
