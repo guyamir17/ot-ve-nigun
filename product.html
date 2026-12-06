@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
 </head>
@@ -19,14 +20,15 @@
 <header class="site-header"><div class="wrap">
 <a class="logo" href="index.html" aria-label="אות וניגון – דף הבית"><img src="assets/logo.svg" alt="אות וניגון" width="140" height="60"></a>
 <img class="tag" src="assets/tag.svg" alt="זמירוני שבת בעיצוב אישי" width="150" height="13">
-<nav class="nav" aria-label="תפריט ראשי"><a href="index.html">דף הבית</a><a href="shop.html">החנות</a><a href="product.html" aria-current="page">לקול שירייך</a><a href="about.html">הסיפור שלנו</a><a href="faq.html">שאלות נפוצות</a><a href="contact.html">צרו קשר</a></nav>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="תפריט"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M0 1h26M0 9h26M0 17h26" stroke="#1f2a44" stroke-width="1.6"/></svg></button>
+<nav class="nav" id="nav" aria-label="תפריט ראשי"><a href="index.html">דף הבית</a><a href="shop.html" aria-current="page">החנות</a><a href="set.html">סט שבת</a><a href="about.html">הסיפור שלנו</a><a href="faq.html">שאלות נפוצות</a><a href="contact.html">צרו קשר</a></nav>
 </div></header>
 <main>
 
 <nav class="wrap crumbs" aria-label="מיקום באתר"><a href="index.html">דף הבית</a> / <a href="shop.html">החנות</a> / לקול שירייך</nav>
 <section class="wrap" style="padding:28px 24px 80px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
 <div style="flex:1.2 1 440px;min-width:0">
-<img data-main-img class="photo" style="aspect-ratio:4/3" src="assets/lekol-pair.jpg" alt="חזית וגב">
+<div class="frame"><img data-main-img class="photo" style="aspect-ratio:4/3" src="assets/lekol-pair.jpg" alt="חזית וגב"></div>
 <div class="thumbs">
 <button type="button" aria-pressed="true" aria-label="חזית וגב" data-src="assets/lekol-pair.jpg"><img src="assets/lekol-pair.jpg" alt=""></button>
 <button type="button" aria-pressed="false" aria-label="הזמירון על השולחן" data-src="assets/lekol-single.jpg"><img src="assets/lekol-single.jpg" alt=""></button>
@@ -70,7 +72,7 @@
 <p style="margin:16px 0 18px">כל פריטי השבת בעיצוב של "לקול שירייך", עם שם החתן ופרטי השבת:</p>
 <ul class="setlist"><li>שלט "ברוכים הבאים" 50×70 ס״מ</li><li>לוח זמנים לשבת</li><li>תליוני דלת לחדרי האורחים</li><li>כרטיס הדלקת נרות</li><li>כרטיס סדר הבדלה</li><li>מדבקה לבקבוק יין לקידוש</li><li>כרטיסי ישיבה</li><li>מדבקות לקופסאות גפרורים</li><li>כרטיסי תודה</li></ul>
 <div style="font-size:20px;color:#8a6d3b;margin-bottom:18px">הסט המלא החל מ־[מחיר] ₪</div>
-<a class="btn" data-wa="שלום, אשמח להזמין את סט השבת לקול שירייך" href="#" target="_blank" rel="noopener">להזמנת הסט בוואטסאפ</a>
+<a class="btn" href="set.html">לכל פריטי הסט</a>
 </div>
 <div><img class="photo" style="aspect-ratio:4/3" src="assets/set.jpg" alt="כל פריטי סט השבת לקול שירייך" loading="lazy"></div>
 </div></section>
@@ -83,7 +85,7 @@
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
 <div class="first"><img src="assets/logo_cream.svg" alt="אות וניגון" width="126" height="54"><p class="muted" style="color:#cfc4ad;font-size:16px;max-width:320px">זמירונים וסטים לשבת בעיצוב אישי, בנוסח מדויק ובעיצוב שנשאר על השולחן שנים.</p></div>
-<div><h4>החנות</h4><a href="shop.html">כל המוצרים</a><a href="product.html">לקול שירייך</a><a href="al-hanisim.html">על הניסים</a><a href="product.html#set">סט שבת שלם</a></div>
+<div><h4>החנות</h4><a href="shop.html">כל המוצרים</a><a href="product.html">לקול שירייך</a><a href="al-hanisim.html">על הניסים</a><a href="set.html">סט שבת שלם</a></div>
 <div><h4>אות וניגון</h4><a href="about.html">הסיפור שלנו</a><a href="faq.html">שאלות נפוצות</a><a href="contact.html">צרו קשר</a></div>
 <div><h4>מידע</h4><a href="faq.html#pay">תשלום בביט</a><a href="faq.html#ship">משלוחים</a><a href="faq.html">תקנון ומדיניות פרטיות</a></div>
 </div>

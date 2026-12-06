@@ -10,7 +10,48 @@ function waLink(text) {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function productCard(p) {
+  return `<a class="card" href="${esc(p.href)}" data-cat="${esc(p.cat)}"><span class="frame"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></span>`
+    + `<div class="label">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.sub)}</div><div class="price">${esc(p.price)}</div></a>`;
+}
+
+function renderProducts() {
+  if (typeof PRODUCTS === 'undefined') return;
+  const visible = PRODUCTS.filter((p) => p.img && !p.hidden);
+  document.querySelectorAll('[data-products]').forEach((grid) => {
+    const list = grid.dataset.products === 'featured' ? visible.filter((p) => p.featured) : visible;
+    grid.innerHTML = list.map(productCard).join('');
+  });
+  // filter pills: only categories that have visible products
+  const pills = document.querySelector('[data-pills="filter"]');
+  if (pills) {
+    const cats = ['הכל', ...new Set(visible.map((p) => p.cat))];
+    const want = new URLSearchParams(location.search).get('cat');
+    const start = cats.includes(want) ? want : 'הכל';
+    pills.innerHTML = cats.map((c) => `<button type="button" class="pill" data-value="${esc(c)}" aria-pressed="${c === start}">${esc(c)}</button>`).join('');
+    applyFilter(start);
+  }
+}
+
+function applyFilter(f) {
+  document.querySelectorAll('[data-products] [data-cat]').forEach((c) => { c.hidden = f !== 'הכל' && c.dataset.cat !== f; });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+
+  // mobile menu
+  const menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+      menuBtn.setAttribute('aria-expanded', String(open));
+      document.querySelector('.site-header').classList.toggle('open', open);
+    });
+  }
+
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa || ''); });
   document.querySelectorAll('[data-bit]').forEach((el) => { el.textContent = BUSINESS.bit; });
 
@@ -37,8 +78,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const b = e.target.closest('.pill'); if (!b) return;
       group.querySelectorAll('.pill').forEach((p) => p.setAttribute('aria-pressed', p === b ? 'true' : 'false'));
       if (group.dataset.pills === 'filter') {
-        const f = b.dataset.value;
-        document.querySelectorAll('[data-cat]').forEach((c) => { c.hidden = f !== 'הכל' && c.dataset.cat !== f; });
+        applyFilter(b.dataset.value);
+        const u = new URL(location.href);
+        if (b.dataset.value === 'הכל') u.searchParams.delete('cat'); else u.searchParams.set('cat', b.dataset.value);
+        history.replaceState(null, '', u);
       }
     });
   });
